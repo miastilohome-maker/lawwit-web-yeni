@@ -1,0 +1,6 @@
+{
+  "name": "Lawwit.ai — Hukuk Bürosu Yapay Zeka Platformu",
+  "description": "Türk hukuk sistemi için geliştirilen emsal karar arama, mahkeme formatında dilekçe üretimi, sözleşme risk analizi ve büro yönetimi platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

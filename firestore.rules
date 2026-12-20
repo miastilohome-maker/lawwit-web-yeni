@@ -1,0 +1,149 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidEmail(val) {
+      return val is string &&
+        val.size() >= 3 &&
+        val.size() <= 254 &&
+        val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'fullName',
+          'firmName',
+          'baroNo',
+          'phone',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'email',
+          'fullName',
+          'firmName',
+          'baroNo',
+          'phone',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid == userId &&
+        isValidEmail(data.email) &&
+        data.email == request.auth.token.email &&
+        isValidString(data.fullName, 2, 100) &&
+        isValidString(data.firmName, 0, 120) &&
+        isValidString(data.baroNo, 0, 40) &&
+        isValidString(data.phone, 0, 30) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDemoRequest(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'topic',
+          'fullName',
+          'email',
+          'firmName',
+          'phone',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'topic',
+          'fullName',
+          'email',
+          'firmName',
+          'phone',
+          'createdAt'
+        ]) &&
+        data.uid == userId &&
+        isValidString(data.topic, 2, 140) &&
+        isValidString(data.fullName, 2, 100) &&
+        isValidEmail(data.email) &&
+        isValidString(data.firmName, 0, 120) &&
+        isValidString(data.phone, 6, 30) &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Default Deny Catch-All
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // User Profiles (/users/{userId})
+    // ===============================================================
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+        isValidUserProfile(request.resource.data, userId) &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+
+      allow update: if isOwner(userId) &&
+        isValidUserProfile(request.resource.data, userId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'fullName',
+          'firmName',
+          'baroNo',
+          'phone',
+          'updatedAt'
+        ]) &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.email == resource.data.email &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.updatedAt == request.time;
+
+      allow delete: if isOwner(userId);
+
+      // Owner-only Demo Request History (/users/{userId}/demoRequests/{requestId})
+      match /demoRequests/{requestId} {
+        allow get: if isOwner(userId) && isValidId(requestId);
+        allow list: if isOwner(userId) &&
+          request.query.limit != null &&
+          request.query.limit <= 50;
+        allow create: if isOwner(userId) &&
+          isValidId(requestId) &&
+          isValidDemoRequest(request.resource.data, userId);
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(requestId);
+      }
+    }
+  }
+}

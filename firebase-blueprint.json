@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated lawyer or legal team member profile for LAWWIT.AI.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Immutable Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address matching request.auth.token.email.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "fullName": {
+          "type": "string",
+          "description": "User full name or title.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "firmName": {
+          "type": "string",
+          "description": "Optional law firm or corporate legal department name.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "baroNo": {
+          "type": "string",
+          "description": "Optional bar association registration number.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional contact phone number.",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "fullName",
+        "firmName",
+        "baroNo",
+        "phone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DemoRequest": {
+      "title": "DemoRequest",
+      "description": "Authenticated user demo request record persisted under the owner's user subtree.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Immutable owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "topic": {
+          "type": "string",
+          "description": "Requested LAWWIT module or demo topic.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Requester full name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Contact email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "firmName": {
+          "type": "string",
+          "description": "Optional law firm or corporate legal team name.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number.",
+          "minLength": 6,
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the demo request was submitted."
+        }
+      },
+      "required": [
+        "uid",
+        "topic",
+        "fullName",
+        "email",
+        "firmName",
+        "phone",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only verified user profile document storing lawyer account metadata."
+    },
+    "/users/{userId}/demoRequests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/DemoRequest"
+      },
+      "description": "Owner-only subcollection storing demo requests submitted by a verified user."
+    }
+  }
+}

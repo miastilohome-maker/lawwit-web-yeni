@@ -1,0 +1,63 @@
+LAWWIT — ONAYLI ANA SAYFA / AI STUDIO KAYNAK KODU
+20 Aralık 2026
+
+NEDEN FARKLI TASARIM OLUŞMUŞTU?
+AI Studio, onaylı HTML/CSS/JS kaynaklarını kullanmak yerine yeni React ve Tailwind
+bileşenleri yazmıştı. HeroSection.tsx orijinal filmi kullanmıyor; animasyonlu
+terazi oluşturuyordu. Navbar.tsx yeni LAWWIT kelime logosunu değil farklı bir
+logo oluşturuyordu. Menü görsellerinin dört kaynak dosyası doğruydu ancak onaylı
+film, kelime logosu, banner görselleri ve diğer varlıklar doğru yollarında yoktu.
+
+NE DÜZELTİLDİ?
+- Onaylı 21 bölümlü ana sayfanın HTML'i ve üç CSS dosyası doğrudan kullanıldı.
+- HTML'de yalnızca varlık yolları ve mevcut React uygulamasının bağlantısı değişti.
+- Onaylı renkler, tipografi, yerleşim, banner yüksekliği, metinler, 45 mega
+  menü öğesi ve ikonlar korundu.
+- Orijinal 1920x1080, yaklaşık 68 saniyelik tanıtım filmi, beş orijinal byte parçası
+  olarak public/assets/premium/ içinde bulunuyor; video yeniden üretilmedi.
+- Yeni LAWWIT kelime logosu ve tüm onaylı görseller kaynak dosyalarından alındı.
+- Ana sayfa iframe değildir. Mevcut React giriş, hesap, demo ve alt menü
+  detay pencereleri izole Shadow DOM içinde bağlandı; böylece mevcut Tailwind
+  stilleri ana sayfa görünümünü değiştirmiyor.
+- Firebase yapılandırması, Firestore kuralları, özgün bileşenler ve bağımlılık
+  tanımları aynen bırakıldı. Eski App ve index yedekleri src/LegacyApp.tsx ve
+  index.ai-studio-original.html olarak saklandı.
+- Onaylı footer görünümünü değiştirmemek için eski hukuki bilgi pencereleri
+  /#gizlilik, /#kvkk, /#kullanim, /#cerez adreslerinden erişilebilir.
+- Yalnızca kaynak paket için gereksiz olan .aistudio çalışma kayıtları,
+  node_modules ve dist çıktısı dahil edilmedi.
+
+KURULUM
+Arşivi yeni bir klasöre açın, terminalde bu klasöre girin.
+  npm install --legacy-peer-deps
+  npm run dev
+Terminaldeki yerel adresi tarayıcıda açın.
+Üretim derlemesi:
+  npm run build
+Üretilen dist/ klasörünü statik web barındırmaya aktarabilirsiniz. /tr gibi
+alt yollar için sunucunun index.html yönlendirmesini yapılandırın.
+Firebase ve varsa özel çalışma ortamı ayarları mevcut projeye göre yapılmalıdır.
+
+AI STUDIO'DA KULLANIM
+Bu paket tamamlanmış kaynak kodudur. Bir tasarım prompt'u olarak tekrar
+oluşturmayın; mevcut projenin kaynak dosyalarını bu paketle değiştirin.
+AI Studio'nun ZIP'i doğrudan içe aktarma desteği bu çalışmada doğrulanmadı.
+Mevcut çevrim içi AI Studio projesinde doğrudan değişiklik yapılmadı.
+
+KONTROLLER
+- npm run lint (TypeScript): başarılı.
+- npm run build (Vite): başarılı (büyük paket ve mevcut Vite yapılandırması uyarıları).
+- Tarayıcı: 21 bölüm, 4 logo, tam genişlikte 68 saniyelik video, 4 mega menü
+  ve 19+10+4+12=45 öğe görüntülendi.
+- Giriş, demo, hesaplama detay pencereleri açıldı; Dosya Analisti filtre bağlantısı çalıştı.
+- Gerçek oturum açma, veri gönderme, ödeme ve canlı hukuki hesaplama yapılmadı.
+  Paket, mevcut kaynakta bulunmayan bir hukuk motoru veya gerçek veri servisi
+  eklemiyor. Gösterilen örnek kayıtlar ve pazarlama iddiaları üretim öncesi
+  gerçek verilerle doğrulanmalıdır.
+
+GITHUB AKTARIM NOTU
+Film, aktarım boyut sınırı nedeniyle 5 parçaya ayrıldı. Oynatıcı bunları
+aynı sırayla birleştirir. Film içeriği, çözünürlüğü, sesi ve süresi birebir
+korunmuştur; SHA-256: 56c7021f5a8379f5062c316b2d09621b79b533eee19d209bbd3b1960c6f6f977
+.npmrc dosyası, mevcut bağımlılıkların npm eş bağımlılık uyuşmazlığını
+önlemek için legacy-peer-deps=true ayarı içerir.

@@ -1,0 +1,60 @@
+<svg
+                viewBox="0 0 360 270"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img" aria-label="Adalet Terazisi"
+                
+              >
+                <path
+                  d="M112 246H248"
+                  stroke="#77A9F8"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M136 234H224"
+                  stroke="#E1E8F0"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M164 234C166 218 172 212 180 212C188 212 194 218 196 234"
+                  stroke="#FFFFFF"
+                  stroke-width="3.2"
+                />
+                <path
+                  d="M180 42V212"
+                  stroke="#FFFFFF"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="180" cy="36" r="10" stroke="#77A9F8" stroke-width="3.2" />
+                <circle cx="180" cy="70" r="6" fill="#2165D5" />
+
+                <path
+                  d="M66 74C108 62 146 66 180 70C214 66 252 62 294 74"
+                  stroke="#FFFFFF"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+
+                <path d="M74 75L42 162" stroke="#CBD5E1" stroke-width="2.2" />
+                <path d="M74 75L106 162" stroke="#CBD5E1" stroke-width="2.2" />
+                <path d="M74 75V162" stroke="#77A9F8" stroke-width="1.6" stroke-dasharray="3 3" />
+                <path
+                  d="M32 162H116C112 184 94 196 74 196C54 196 36 184 32 162Z"
+                  fill="#102846"
+                  stroke="#FFFFFF"
+                  stroke-width="2.8"
+                />
+
+                <path d="M286 75L254 162" stroke="#CBD5E1" stroke-width="2.2" />
+                <path d="M286 75L318 162" stroke="#CBD5E1" stroke-width="2.2" />
+                <path d="M286 75V162" stroke="#77A9F8" stroke-width="1.6" stroke-dasharray="3 3" />
+                <path
+                  d="M244 162H328C324 184 306 196 286 196C266 196 248 184 244 162Z"
+                  fill="#102846"
+                  stroke="#FFFFFF"
+                  stroke-width="2.8"
+                />
+              </svg>
